@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Super Tic-Tac-Toe - Game</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Super Tic-Tac-Toe</h1>
+    </header>
+
+    <main class="game-container">
+      <!-- Game Info Bar -->
+      <div class="game-info">
+        <div class="player-info">
+          <span class="player-symbol x">X</span>
+          <span id="playerXName">Player X</span>
+        </div>
+        <div id="turnIndicator" class="turn-indicator">
+          Your turn
+        </div>
+        <div class="player-info">
+          <span id="playerOName">Player O</span>
+          <span class="player-symbol o">O</span>
+        </div>
+      </div>
+
+      <!-- Game Board -->
+      <div id="gameBoard" class="game-board">
+        <!-- 9 big cells, each containing 9 small cells -->
+      </div>
+
+      <!-- Game Status Bar -->
+      <div id="gameStatusBar" class="game-status-bar hidden">
+        <h2 id="gameStatusText"></h2>
+      </div>
+
+      <!-- Back to lobby button -->
+      <button id="backToLobby" class="btn btn-secondary back-btn hidden">Back to Lobby</button>
+    </main>
+
+    <!-- Waiting Overlay -->
+    <div id="waitingOverlay" class="waiting-overlay hidden">
+      <h2>Waiting for opponent...</h2>
+      <div class="code-display">
+        <span id="waitingCode"></span>
+      </div>
+      <div class="spinner"></div>
+      <button id="cancelWaiting" class="btn btn-secondary" style="margin-top: 30px;">Cancel</button>
+    </div>
+  </div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="js/game.js"></script>
+</body>
+</html>

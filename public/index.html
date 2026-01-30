@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Super Tic-Tac-Toe - Lobby</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Super Tic-Tac-Toe</h1>
+      <p class="subtitle">Ultimate Tic-Tac-Toe Multiplayer</p>
+    </header>
+
+    <main class="lobby">
+      <!-- Create Game Section -->
+      <section class="create-section">
+        <h2>Create New Game</h2>
+        <div class="create-form">
+          <div class="input-group">
+            <label for="playerName">Your Name:</label>
+            <input type="text" id="playerName" placeholder="Enter your name" maxlength="20">
+          </div>
+          <div class="toggle-group">
+            <label class="toggle">
+              <input type="checkbox" id="isPrivate">
+              <span class="toggle-slider"></span>
+              <span class="toggle-label">Private Game</span>
+            </label>
+          </div>
+          <button id="createGameBtn" class="btn btn-primary">Create Game</button>
+        </div>
+      </section>
+
+      <!-- Game Created Info -->
+      <section id="gameCreatedInfo" class="game-created-info hidden">
+        <h2>Game Created!</h2>
+        <div class="info-box">
+          <p>Share this code with your friend:</p>
+          <div class="code-display">
+            <span id="gameCodeDisplay"></span>
+            <button id="copyCodeBtn" class="btn btn-small">Copy</button>
+          </div>
+        </div>
+        <p class="waiting-text">Waiting for opponent to join...</p>
+      </section>
+
+      <!-- Search Section -->
+      <section class="search-section">
+        <h2>Join by Code</h2>
+        <div class="search-form">
+          <input type="text" id="searchCode" placeholder="Enter game code" maxlength="6">
+          <button id="searchBtn" class="btn btn-secondary">Search</button>
+        </div>
+        <div id="searchResult" class="search-result hidden"></div>
+      </section>
+
+      <!-- Games List Section -->
+      <section class="games-section">
+        <h2>Open Games</h2>
+        <div id="gamesList" class="games-list">
+          <p class="no-games">No open games available. Create one!</p>
+        </div>
+      </section>
+    </main>
+
+    <!-- Join Modal -->
+    <div id="joinModal" class="modal hidden">
+      <div class="modal-content">
+        <h3>Join Game</h3>
+        <div class="input-group">
+          <label for="joinPlayerName">Your Name:</label>
+          <input type="text" id="joinPlayerName" placeholder="Enter your name" maxlength="20">
+        </div>
+        <div class="modal-buttons">
+          <button id="confirmJoinBtn" class="btn btn-primary">Join</button>
+          <button id="cancelJoinBtn" class="btn btn-secondary">Cancel</button>
+        </div>
+        <p id="joinError" class="error-text hidden"></p>
+      </div>
+    </div>
+  </div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="js/lobby.js"></script>
+</body>
+</html>
